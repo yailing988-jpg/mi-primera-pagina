@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ineterpo</title>
+
+  <!-- Fuente profesional -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Enlace al CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de menú -->
+  <nav>
+    <h1>Nuestra institucion</h1>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#video">Video</a></li>
+    </ul>
+  </nav>
+
+  <!-- Sección Inicio -->
+  <section id="inicio" class="fade-in">
+    <h2>LOS CINCUENTA AÑOS</h2>
+    <h3>Cambios en la infraestructura</h3>
+    <p>La institución nace como satélite del Liceo del Pacifico,
+         gracias a la iniciativa del doctor Eusebio Muñoz Perea,
+         en ese entonces secretario de educación. Su misión se
+         enfoca en educar integralmente a los estudiantes, desarrollando 
+         en ellos valores humanos y actitudes criticas para afrontar 
+         los retos del mundo contemporáneo y transformando su entorno. 
+         La visión es consolidarse como una organización educativa
+         innovadora y de formación integral para este año lectivo, 
+         formando estudiantes capaces de proyectarse eficientemente
+         al campo laboral y profesional en un contexto regional,
+          nacional e internacional.
+ </p>
+  </section>
+
+  <!-- Sección Sobre -->
+  <section id="sobre" class="fade-in">
+    <h2>SOBRE SUS CAMBIOS</h2>
+    <p>La institución educativa Ineterpo, ha experimentado cambios significativos en su infraestructura una renovación que ha sido evolucionada al pasar de los años, se inculcaron nuevas aulas en el sector de bachiller, se reconstruyo el aula máxima la que es llamada ahora como ´´Cancha´´, se amplio mas las zonas de interaciones de los estudiantes y el comercio dentro de la institución.
+ </p>
+
+    <img src="images/ineterpo.jpg" alt="Nuestro colegio" class="imagen slide-up">
+  </section>
+
+  <!-- Sección Galería -->
+  <section id="galeria" class="fade-in">
+    <h2>Galería sobre sus cambios</h2>
+    <p>Mostraremos los cambios significativos de la institucion a lo largo de el tiempo, asi observando su antes y despues</p>
+
+    <div class="galeria-grid">
+      <!-- Imagen 1 -->
+      <img src="images/bachilleratoA.jpg" alt="Bachillerato antes" class="imagen slide-up">
+      
+      <!-- Imagen 2 -->
+      <img src="images/bachilleratoN.jpg" alt="Bachillerato ahora" class="imagen slide-up">
+      
+      <!-- Imagen 3 -->
+      <img src="images/canchaA.jpg" alt="Cancha antes" class="imagen slide-up">
+      
+      <!-- Imagen 4 -->
+      <img src="images/canchaN.jpg" alt="Cancha ahora" class="imagen slide-up">
+    </div>
+  </section>
+
+  <!-- Sección Video -->
+  <section id="video" class="fade-in">
+    <h2>Video de profesor entrevistado</h2>
+    <p> Profesor del área de matemáticas que asegura que los grandes cambios que pudo haber tenido la institución fue en el área de bachillerato este estuvo en la institución un poco antes de 2010 el asegura que al menos un 80% en la infraestructura de la educación ha cambiado.</p>
+    <div class="video-container slide-up">
+       <iframe src="https://www.youtube.com/embed/RKalhgi4K48?si=WiGKl2d77X8ZjqZA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Nuestro colegio a lo largo del tiempo</p>
+  </footer>
+
+  <!-- Script para activar animaciones al hacer scroll -->
+  <script>
+    const faders = document.querySelectorAll('.fade-in, .slide-up');
+
+    const appearOptions = {
+      threshold: 0.2,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("appear");
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>
